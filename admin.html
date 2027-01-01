@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Site editor</title>
+<style>body{font:16px system-ui,sans-serif;max-width:800px;margin:auto;padding:16px}input,textarea{width:100%;box-sizing:border-box;padding:8px;margin:2px 0 8px;font:inherit}
+fieldset{margin:10px 0;border:1px solid #bbb;border-radius:8px}button{padding:8px 12px;margin:3px}img{max-height:80px;display:block}</style></head><body>
+<h1>Site editor</h1>
+<p>To publish directly, fill in these three boxes and press Load. Your token is not saved.</p>
+<input id="repo" placeholder="username/repository"><input id="token" type="password" placeholder="GitHub fine-grained token">
+<button id="load">Load latest from GitHub</button><button id="pub">Publish</button><button id="down">Download content.json</button>
+<p id="msg" role="status"></p><div id="form"></div>
+<script>
+let D,sha;
+const $=id=>document.getElementById(id),el=(t,txt,p)=>{const e=document.createElement(t);if(txt)e.textContent=txt;p&&p.append(e);return e};
+const btn=(t,p,f)=>{const b=el('button',t,p);b.onclick=f};
+const say=t=>$('msg').textContent=t;
+const blank={pages:()=>({title:'New page',heading:'',image:'',sections:[]}),sections:()=>({heading:'New section',text:'',items:[]}),items:()=>({title:'New entry',text:'',image:'',link:''})};
+function field(o,k,p){
+ const l=el('label',k,p);
+ if(k==='image'){if(o[k])el('img',0,l).src=o[k];const f=el('input',0,l);f.type='file';f.accept='image/*';
+  f.onchange=async()=>{const b=await createImageBitmap(f.files[0]),s=Math.min(1,1400/b.width),c=el('canvas');c.width=b.width*s;c.height=b.height*s;
+   c.getContext('2d').drawImage(b,0,0,c.width,c.height);o[k]=c.toDataURL('image/webp',.85);draw()};
+  if(o[k])btn('Remove image',p,()=>{o[k]='';draw()});return}
+ const i=el(k==='text'?'textarea':'input',0,l);i.value=o[k];i.oninput=()=>o[k]=i.value;
+}
+function node(o,p){
+ for(const k in o){
+  if(!Array.isArray(o[k])){field(o,k,p);continue}
+  o[k].forEach((c,i,a)=>{const d=el('details',0,el('fieldset',0,p));d.open=c.open_;d.ontoggle=()=>Object.defineProperty(c,'open_',{value:d.open,writable:true,configurable:true});
+   el('summary',c.title||c.heading||k.slice(0,-1),d);node(c,d);
+   btn('Move up',d,()=>{if(i){[a[i-1],a[i]]=[a[i],a[i-1]];draw()}});
+   btn('Delete',d,()=>{if(k!=='pages'||a.length>1){a.splice(i,1);draw()}})});
+  btn('Add '+k.slice(0,-1),p,()=>{o[k].push(blank[k]());draw()});
+ }
+}
+function draw(){$('form').textContent='';node(D,$('form'))}
+const api=(opt={},type='object')=>fetch('https://api.github.com/repos/'+$('repo').value.trim()+'/contents/content.json',{cache:'no-store',...opt,headers:{Authorization:'Bearer '+$('token').value.trim(),Accept:'application/vnd.github.'+type+'+json'}});
+$('load').onclick=async()=>{const m=await api();if(!m.ok)return say('Could not load: '+m.status);sha=(await m.json()).sha;
+ D=await (await api({},'raw')).json();draw();say('Loaded the latest version.')};
+$('pub').onclick=async()=>{if(!sha)return say('Press Load first.');
+ const bytes=new TextEncoder().encode(JSON.stringify(D,null,1));let s='';bytes.forEach(b=>s+=String.fromCharCode(b));
+ say('Publishing…');const r=await api({method:'PUT',body:JSON.stringify({message:'Update content',content:btoa(s),sha})});
+ if(!r.ok)return say('Not published: '+r.status);sha=(await r.json()).content.sha;say('Published. The site updates in a minute or two.')};
+$('down').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)]));a.download='content.json';a.click()};
+fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;draw()});
+</script></body></html>

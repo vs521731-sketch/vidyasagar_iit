@@ -1,0 +1,230 @@
+{
+ "name": "[Lab Name]",
+ "footer": "[Lab Name] \u00b7 [Department] \u00b7 [Institute]",
+ "pages": [
+  {
+   "title": "Home",
+   "heading": "[Lab Name]",
+   "image": "",
+   "sections": [
+    {
+     "heading": "",
+     "text": "[What your lab does, in two or three sentences.]",
+     "items": []
+    },
+    {
+     "heading": "Our Mission",
+     "text": "[Your mission statement.]",
+     "items": []
+    },
+    {
+     "heading": "Research at a Glance",
+     "text": "",
+     "items": [
+      {
+       "title": "[Research theme 1]",
+       "text": "[Short description.]",
+       "image": "",
+       "link": ""
+      },
+      {
+       "title": "[Research theme 2]",
+       "text": "[Short description.]",
+       "image": "",
+       "link": ""
+      },
+      {
+       "title": "[Research theme 3]",
+       "text": "[Short description.]",
+       "image": "",
+       "link": ""
+      }
+     ]
+    },
+    {
+     "heading": "Our Sponsors",
+     "text": "",
+     "items": [
+      {
+       "title": "[Sponsor name]",
+       "text": "",
+       "image": "",
+       "link": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "News",
+   "heading": "",
+   "image": "",
+   "sections": [
+    {
+     "heading": "",
+     "text": "",
+     "items": [
+      {
+       "title": "[Headline]",
+       "text": "[Date and details]",
+       "image": "",
+       "link": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "People",
+   "heading": "",
+   "image": "",
+   "sections": [
+    {
+     "heading": "",
+     "text": "",
+     "items": [
+      {
+       "title": "[Name]",
+       "text": "[Role, email, research topic]",
+       "image": "",
+       "link": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Research",
+   "heading": "",
+   "image": "",
+   "sections": [
+    {
+     "heading": "",
+     "text": "",
+     "items": [
+      {
+       "title": "[Project title]",
+       "text": "[Summary]",
+       "image": "",
+       "link": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Publications",
+   "heading": "",
+   "image": "",
+   "sections": [
+    {
+     "heading": "",
+     "text": "",
+     "items": [
+      {
+       "title": "[Paper title]",
+       "text": "[Authors, journal, year]",
+       "image": "",
+       "link": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teaching",
+   "heading": "",
+   "image": "",
+   "sections": [
+    {
+     "heading": "",
+     "text": "",
+     "items": [
+      {
+       "title": "[Course name]",
+       "text": "[Term and description]",
+       "image": "",
+       "link": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lab Equipment",
+   "heading": "",
+   "image": "",
+   "sections": [
+    {
+     "heading": "",
+     "text": "",
+     "items": [
+      {
+       "title": "[Instrument]",
+       "text": "[What it is used for]",
+       "image": "",
+       "link": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Opportunities",
+   "heading": "",
+   "image": "",
+   "sections": [
+    {
+     "heading": "",
+     "text": "",
+     "items": [
+      {
+       "title": "[Position]",
+       "text": "[Eligibility and how to apply]",
+       "image": "",
+       "link": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Contact",
+   "heading": "",
+   "image": "",
+   "sections": [
+    {
+     "heading": "",
+     "text": "",
+     "items": [
+      {
+       "title": "[Address]",
+       "text": "[Email and phone]",
+       "image": "",
+       "link": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Links",
+   "heading": "",
+   "image": "",
+   "sections": [
+    {
+     "heading": "",
+     "text": "",
+     "items": [
+      {
+       "title": "[Link name]",
+       "text": "[Why it is useful]",
+       "image": "",
+       "link": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

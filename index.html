@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research Lab</title>
+<style>
+body{margin:0;font:17px/1.6 system-ui,sans-serif;background:#f5f8f9;color:#1c2b30}
+header,footer{background:#12454f;color:#fff;padding:18px 5%}header{border-bottom:6px solid #e08a2e}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px}nav a{color:#fff;text-decoration:none;padding:8px 0}nav a[aria-current]{border-bottom:3px solid #e08a2e}
+main{max-width:1100px;margin:auto;padding:24px}h1,h2,h3{color:#12454f;line-height:1.25}header h2{color:#fff;margin:0 0 8px}
+.hero{width:100%;max-height:420px;object-fit:cover}p{white-space:pre-line}a{color:#0b6573}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:#fff;border:1px solid #d5dde0;border-radius:8px;padding:20px}.card img{max-width:100%}
+</style></head><body><header><h2 id="name"></h2><nav id="nav"></nav></header><main id="main"></main><footer id="foot"></footer>
+<script>
+let D;
+const el=(t,txt,p)=>{const e=document.createElement(t);if(txt)e.textContent=txt;p&&p.append(e);return e};
+const img=(src,alt,p,c)=>{const i=el('img',0,p);i.src=src;i.alt=alt||'';if(c)i.className=c};
+function show(){
+ const n=Math.max(0,D.pages.findIndex(p=>'#'+encodeURIComponent(p.title)===location.hash)),pg=D.pages[n];
+ name_.textContent=D.name;document.title=pg.title+' | '+D.name;foot.textContent=D.footer;
+ nav.textContent='';D.pages.forEach((p,i)=>{const a=el('a',p.title,nav);a.href='#'+encodeURIComponent(p.title);if(i===n)a.setAttribute('aria-current','page')});
+ main.textContent='';if(pg.image)img(pg.image,'',main,'hero');el('h1',pg.heading||pg.title,main);
+ pg.sections.forEach(s=>{if(s.heading)el('h2',s.heading,main);if(s.text)el('p',s.text,main);
+  const g=el('div',0,main);g.className='grid';
+  s.items.forEach(it=>{const c=el('div',0,g);c.className='card';if(it.image)img(it.image,it.title,c);el('h3',it.title,c);el('p',it.text,c);
+   if(/^(https?:|mailto:)/.test(it.link)){el('a','Read more',c).href=it.link}})});
+}
+const name_=document.getElementById('name');
+fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;show();onhashchange=show});
+</script></body></html>
