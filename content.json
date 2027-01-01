@@ -1,6 +1,6 @@
 {
  "name": "[Lab Name]",
- "footer": "[Lab Name] \u00b7 [Department] \u00b7 [Institute]",
+ "footer": "[Lab Name] · [Department] · [Institute]",
  "pages": [
   {
    "title": "Home",
